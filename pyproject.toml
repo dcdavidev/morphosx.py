@@ -125,3 +125,15 @@ format = "ruff format ."
 clean = "rm -rf storage/cache/*"
 start = "uvicorn morphosx.app.main:app --reload --host 0.0.0.0 --port 6100"
 test = "pytest tests/test_processor.py -s"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.12.1",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.2.25",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/db85f1f7-8d43-4a63-98ca-2ad02628630e/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.2.25/4fa6b419-4af6-4d5c-b887-56f532ab1fd8/b7a2d2f6-2b99-4406-899b-a385dae68b1c/certifi-2026.2.25-py3-none-any.whl" }

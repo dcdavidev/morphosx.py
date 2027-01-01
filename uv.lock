@@ -201,15 +201,21 @@ wheels = [
 [[package]]
 name = "anyio"
 version = "4.12.1"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/db85f1f7-8d43-4a63-98ca-2ad02628630e/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
 dependencies = [
     { name = "idna" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/96/f0/5eb65b2bb0d09ac6776f2eb54adee6abe8228ea05b20a5ad0e4945de8aac/anyio-4.12.1.tar.gz", hash = "sha256:41cfcc3a4c85d3f05c932da7c26d0201ac36f72abd4435ba90d0464a3ffed703", size = 228685, upload-time = "2026-01-06T11:45:21.246Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/0e/27be9fdef66e72d64c0cdc3cc2823101b80585f8119b5c112c2e8f5f7dab/anyio-4.12.1-py3-none-any.whl", hash = "sha256:d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c", size = 113592, upload-time = "2026-01-06T11:45:19.497Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/db85f1f7-8d43-4a63-98ca-2ad02628630e/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl", hash = "sha256:a45882e5b0df0dc4024ffc96d3c66b0eddee540dbe37956f276f1ba6c0d78df5" }]
+[package.metadata]
+requires-dist = [
+    { name = "exceptiongroup", marker = "python_version < \"3.11\"", specifier = ">=1.0.2" },
+    { name = "idna", specifier = ">=2.8" },
+    { name = "typing-extensions", marker = "python_version < \"3.13\"", specifier = ">=4.5" },
+    { name = "trio", marker = "python_version >= \"3.10\" and extra == \"trio\"", specifier = ">=0.32.0" },
+    { name = "trio", marker = "python_version < \"3.10\" and extra == \"trio\"", specifier = ">=0.31.0" },
 ]
+provides-extras = ["trio"]
 
 [[package]]
 name = "argcomplete"
@@ -330,11 +336,8 @@ wheels = [
 [[package]]
 name = "certifi"
 version = "2026.2.25"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/af/2d/7bf41579a8986e348fa033a31cdd0e4121114f6bce2457e8876010b092dd/certifi-2026.2.25.tar.gz", hash = "sha256:e887ab5cee78ea814d3472169153c2d12cd43b14bd03329a39a9c6e2e80bfba7", size = 155029, upload-time = "2026-02-25T02:54:17.342Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9a/3c/c17fb3ca2d9c3acff52e30b309f538586f9f5b9c9cf454f3845fc9af4881/certifi-2026.2.25-py3-none-any.whl", hash = "sha256:027692e4402ad994f1c42e52a4997a9763c646b73e4096e4d5d6db8af1d6f0fa", size = 153684, upload-time = "2026-02-25T02:54:15.766Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.2.25/4fa6b419-4af6-4d5c-b887-56f532ab1fd8/b7a2d2f6-2b99-4406-899b-a385dae68b1c/certifi-2026.2.25-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/certifi/2026.2.25/4fa6b419-4af6-4d5c-b887-56f532ab1fd8/b7a2d2f6-2b99-4406-899b-a385dae68b1c/certifi-2026.2.25-py3-none-any.whl", hash = "sha256:b11e03e7cf9e6fc396a9bea532acea02078aecd29c0b370e074d2e4bdedfcb40" }]
 
 [[package]]
 name = "cffi"
@@ -2673,3 +2676,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/51/47/3fa2286c3cb162c71cdb34c4224d5745a1ceceb391b2bd9b19b668a8d724/yarl-1.23.0-cp314-cp314t-win_arm64.whl", hash = "sha256:44bb7bef4ea409384e3f8bc36c063d77ea1b8d4a5b2706956c0d6695f07dcc25", size = 86041, upload-time = "2026-03-01T22:07:49.026Z" },
     { url = "https://files.pythonhosted.org/packages/69/68/c8739671f5699c7dc470580a4f821ef37c32c4cb0b047ce223a7f115757f/yarl-1.23.0-py3-none-any.whl", hash = "sha256:a2df6afe50dea8ae15fa34c9f824a3ee958d785fd5d089063d960bae1daa0a3f", size = 48288, upload-time = "2026-03-01T22:07:51.388Z" },
 ]
+
+[manifest]
+overrides = [{ name = "anyio", url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/db85f1f7-8d43-4a63-98ca-2ad02628630e/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }, { name = "certifi", url = "https://patch.socket.dev/patch/pypi/certifi/2026.2.25/4fa6b419-4af6-4d5c-b887-56f532ab1fd8/b7a2d2f6-2b99-4406-899b-a385dae68b1c/certifi-2026.2.25-py3-none-any.whl" }]
